@@ -1,0 +1,6 @@
+gamers.db
+flask_session/
+__pycache__/
+*.pyc
+.venv/
+venv/

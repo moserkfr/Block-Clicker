@@ -1,3 +1,6 @@
+import os
+import sqlite3
+
 from cs50 import SQL
 from flask import Flask, flash, jsonify, render_template, redirect, request, session
 from flask_session import Session
@@ -6,6 +9,11 @@ from werkzeug.security import check_password_hash, generate_password_hash
 app = Flask(__name__)
 
 app.config["TEMPLATES_AUTO_RELOAD"] = True
+
+# Create the database from schema.sql on first run
+if not os.path.exists("gamers.db"):
+    with sqlite3.connect("gamers.db") as conn, open("schema.sql") as f:
+        conn.executescript(f.read())
 
 db = SQL("sqlite:///gamers.db")
 
