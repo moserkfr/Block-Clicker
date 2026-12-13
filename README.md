@@ -62,3 +62,17 @@ To foster a sense of competition, the application features a global leaderboard 
       * **CSS:** Custom styling in `styles.css` provides the *Minecraft*-themed background, a two-column layout, and button/text styling.
       * **JavaScript:** Vanilla JavaScript is used extensively for all client-side interactivity. This includes handling click events, making asynchronous `fetch` requests to the Flask backend (for mining and upgrading), and dynamically updating the DOM to reflect changes in the game state without reloading the page.
   * **UI Framework:** **Bootstrap 5.3** is used for responsive navigation bar components and clean, consistent styling of forms, buttons, and tables.
+-----
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+flask run
+```
+
+Open http://127.0.0.1:5000 and register an account. On first run the app creates `gamers.db` from `schema.sql`. The database and session files are git-ignored, so every clone starts fresh.
+
+## License
+
+MIT
